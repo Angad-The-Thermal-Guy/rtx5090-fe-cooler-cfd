@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+cfd/runs/
+cfd/mesh/
+*.cas.h5
+*.dat.h5
+*.msh.h5

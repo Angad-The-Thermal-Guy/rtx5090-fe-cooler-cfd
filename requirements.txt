@@ -1,0 +1,11 @@
+cadquery>=2.4
+pyyaml
+numpy
+matplotlib
+pyvista
+trimesh
+imageio
+pillow
+pytest
+# optional, for running the Fluent case:
+# ansys-fluent-core

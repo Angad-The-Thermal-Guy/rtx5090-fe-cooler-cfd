@@ -1,0 +1,142 @@
+[
+ {
+  "stage": "v1",
+  "body": "Fins_L",
+  "solidcraft_mm3": 94908.4661848374,
+  "cadquery_mm3": 94908.46618486263,
+  "rel_diff": 2.658669138835936e-13
+ },
+ {
+  "stage": "v1",
+  "body": "Fins_C",
+  "solidcraft_mm3": 89836.30239620613,
+  "cadquery_mm3": 89836.30239641434,
+  "rel_diff": 2.317646625405475e-12
+ },
+ {
+  "stage": "v1",
+  "body": "Fins_R",
+  "solidcraft_mm3": 94908.46618483764,
+  "cadquery_mm3": 94908.46618486263,
+  "rel_diff": 2.6326037551218514e-13
+ },
+ {
+  "stage": "v1",
+  "body": "VaporChamber",
+  "solidcraft_mm3": 63575.563099881154,
+  "cadquery_mm3": 63575.563102698914,
+  "rel_diff": 4.4321433705871224e-11
+ },
+ {
+  "stage": "v1",
+  "body": "HeatPipe_1",
+  "solidcraft_mm3": 14878.582807401253,
+  "cadquery_mm3": 14878.58280740126,
+  "rel_diff": 4.890222212940905e-16
+ },
+ {
+  "stage": "fan_zones",
+  "body": "FanZone_R",
+  "solidcraft_mm3": 63617.25123519332,
+  "cadquery_mm3": 63617.251235193326,
+  "rel_diff": 1.143708266690771e-16
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "Air_ChanA_21",
+  "solidcraft_mm3": 2667.5044407846144,
+  "cadquery_mm3": 2667.504440844376,
+  "rel_diff": 2.2403536315713993e-11
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "Air_ChanB_10",
+  "solidcraft_mm3": 2553.567717535504,
+  "cadquery_mm3": 2553.56771755909,
+  "rel_diff": 9.23646000813347e-12
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "Fin_R_28",
+  "solidcraft_mm3": 889.168146928206,
+  "cadquery_mm3": 889.1681469481435,
+  "rel_diff": 2.2422629705970626e-11
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "Fin_C_10",
+  "solidcraft_mm3": 851.1892391785015,
+  "cadquery_mm3": 851.1892391863329,
+  "rel_diff": 9.20057625593282e-12
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "Fins_R_rim",
+  "solidcraft_mm3": 1480.0,
+  "cadquery_mm3": 1479.9999999999893,
+  "rel_diff": -7.220650503940478e-15
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "Fins_C_rim",
+  "solidcraft_mm3": 753.75,
+  "cadquery_mm3": 753.7499999999999,
+  "rel_diff": -1.508283087517294e-16
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "Fins_R_tips",
+  "solidcraft_mm3": 4183.330186793399,
+  "cadquery_mm3": 4183.330187935499,
+  "rel_diff": 2.730123249274047e-10
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "VaporChamber",
+  "solidcraft_mm3": 15893.890774970292,
+  "cadquery_mm3": 15893.890775685128,
+  "rel_diff": 4.497549158184677e-11
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "HeatPipe_3",
+  "solidcraft_mm3": 3719.645701850315,
+  "cadquery_mm3": 3719.645701850314,
+  "rel_diff": -3.6676666597056767e-16
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "HeatPipe_4",
+  "solidcraft_mm3": 7439.2914037006285,
+  "cadquery_mm3": 7439.29140370063,
+  "rel_diff": 2.4451111064704516e-16
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "FanZone_R",
+  "solidcraft_mm3": 31808.625617596663,
+  "cadquery_mm3": 31808.625617596652,
+  "rel_diff": -3.4311248000723126e-16
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "Fluid_OuterAir",
+  "solidcraft_mm3": 4860881.54919223,
+  "cadquery_mm3": 4860881.54919825,
+  "rel_diff": 1.238472705288376e-12
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "ALL (sum)",
+  "solidcraft_mm3": 5183640.0,
+  "cadquery_mm3": 5183640.000012351,
+  "rel_diff": 2.382727192580981e-12
+ },
+ {
+  "stage": "v4_quarter_split",
+  "body": "body count",
+  "solidcraft_mm3": 153,
+  "cadquery_mm3": 153,
+  "rel_diff": 0.0
+ }
+]

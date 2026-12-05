@@ -1,0 +1,31 @@
+# Assumptions for the hand calculations and the Fluent case.
+# Anything here that is NOT public information about the real card is marked ASSUMED.
+heat:
+  power_W: 575            # public total graphics power of the RTX 5090; applied entirely at the die (conservative)
+  heat_source: pedestal   # 34 x 38 mm pad under the vapour chamber
+ambient:
+  T_in_C: 25.0            # open-bench inlet air (ASSUMED; a closed case would be ~35-40 C)
+  p_atm_Pa: 101325
+air:                      # dry air at ~35 C film temperature
+  rho: 1.146              # kg/m3
+  mu: 1.895e-5            # Pa s
+  k: 0.0268               # W/m K
+  cp: 1007.0              # J/kg K
+  Pr: 0.712
+fan:                      # ASSUMED quadratic curve for a ~90 mm high-static-pressure GPU fan (one per outer stack)
+  Q_max_m3s: 0.0200       # ~42 CFM free delivery
+  p_max_Pa: 45.0          # shut-off static pressure
+  curve: quadratic        # dp = p_max (1 - (Q/Q_max)^2)
+materials:
+  aluminium_fin_k: 220.0  # Al 1050-type fin stock (ASSUMED alloy)
+  copper_k: 390.0
+  heat_pipe_k_axial: 20000.0   # effective; ASSUMED, calibrate (typical 1e4 - 1e5)
+  heat_pipe_k_radial: 400.0
+  vc_k_inplane: 8000.0         # effective; ASSUMED
+  vc_k_through: 200.0          # effective; ASSUMED
+  liquid_metal_k: 40.0         # Ga-based TIM, ASSUMED
+  liquid_metal_blt_um: 50.0    # bond-line thickness, ASSUMED
+losses:                   # minor-loss coefficients (based on channel velocity), from Kays & London style estimates
+  K_entry: 0.18           # 0.42 (1 - sigma^2), sigma = 0.75
+  K_exit: 0.06            # (1 - sigma)^2
+  K_heat_pipe_row: 0.42   # contraction + Borda-Carnot re-expansion past the 5-pipe row (40 of 119 mm blocked)

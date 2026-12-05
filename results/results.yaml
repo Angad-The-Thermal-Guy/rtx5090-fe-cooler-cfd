@@ -1,0 +1,82 @@
+# Fill in the blanks (null) as results come in, then run:  python results/build_results.py
+# All quarter-model quantities are for the QUARTER (multiply W and kg/s by 4 for the full cooler).
+meta:
+  date: null
+  fluent_version: "2025 R2"
+  license_tier: null          # student / academic teaching / academic research
+  hardware: null              # e.g. laptop CPU, cores, RAM
+  operator: Angad
+
+model_A_unit_channel:         # single 1.5 mm channel, isothermal walls, V_in = 2.12 m/s  (validation)
+  cells: null
+  Nu_mean: null               # hand calc (Stephan): 8.23
+  fapp_Re: null               # hand calc (Shah & London): 29.1
+  dp_Pa: null                 # hand calc friction only: 9.34
+
+model_B_stack_slice:          # one fin + one channel, periodic in x, fed by pipe-wall temperature (fin efficiency check)
+  cells: null
+  fin_efficiency: null        # hand calc: 0.787
+  h_W_m2K: null               # hand calc: 73.5
+
+mesh_levels:                  # quarter model, Geometry V1
+  coarse:
+    cells: null
+    min_orthogonal_quality: null
+    max_skewness: null
+    iterations: null
+    T_die_max_C: null
+    T_die_avg_C: null
+    fan_mass_flow_kg_s_quarter: null
+    fan_dp_Pa: null
+    heat_in_W_quarter: 143.75
+    heat_out_W_quarter: null  # from the open boundaries (should equal heat_in within 0.5 %)
+    T_outlet_massavg_C: null
+    y_plus_max_channels: null
+    heat_split_right_stack_pct: null   # share of heat leaving through the right (fan) stack
+    heat_split_centre_stack_pct: null
+  medium:
+    cells: null
+    min_orthogonal_quality: null
+    max_skewness: null
+    iterations: null
+    T_die_max_C: null
+    T_die_avg_C: null
+    fan_mass_flow_kg_s_quarter: null
+    fan_dp_Pa: null
+    heat_in_W_quarter: 143.75
+    heat_out_W_quarter: null
+    T_outlet_massavg_C: null
+    y_plus_max_channels: null
+    heat_split_right_stack_pct: null
+    heat_split_centre_stack_pct: null
+  fine:
+    cells: null
+    min_orthogonal_quality: null
+    max_skewness: null
+    iterations: null
+    T_die_max_C: null
+    T_die_avg_C: null
+    fan_mass_flow_kg_s_quarter: null
+    fan_dp_Pa: null
+    heat_in_W_quarter: 143.75
+    heat_out_W_quarter: null
+    T_outlet_massavg_C: null
+    y_plus_max_channels: null
+    heat_split_right_stack_pct: null
+    heat_split_centre_stack_pct: null
+
+sensitivity:                  # medium mesh; one change at a time
+  vc_k_through_100: {T_die_max_C: null}    # half the assumed 200 W/m K
+  vc_k_through_400: {T_die_max_C: null}
+  fan_curve_minus_20pct: {T_die_max_C: null}
+  laminar_channel_zones: {T_die_max_C: null}
+  geometry_V2_scoop_capped: {cells: null, T_die_max_C: null}
+
+figures:                      # paths of images you save from Fluent (relative to results/)
+  temperature_solids: null
+  velocity_section_y30: null
+  pathlines_fan: null
+  wall_heat_flux_fins: null
+  residuals: null
+
+notes: null

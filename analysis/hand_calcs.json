@@ -1,0 +1,206 @@
+{
+ "geometry": {
+  "n_ch": 46,
+  "gap": 0.0015,
+  "L_y": 0.11900000000000001,
+  "H": 0.036000000000000004,
+  "t_fin": 0.0005,
+  "A_ch": 0.00017850000000000003,
+  "A_flow": 0.008211000000000001,
+  "Dh": 0.0029626556016597513,
+  "Dh_plates": 0.003,
+  "A_wet": 0.379676673793487,
+  "sigma": 0.75,
+  "blockage": 0.3361344537815126
+ },
+ "operating_point": {
+  "Q_m3s": 0.017376559547374437,
+  "Q_cfm": 36.81884792113367,
+  "V_ch": 2.116253750745882,
+  "Re": 383.94091794534785,
+  "x_plus": 0.03125480884980367,
+  "f_app": 0.0758053870354319,
+  "dp_fric": 9.337517106580778,
+  "dp_minor": 1.693690451781151,
+  "dp": 11.03120755836193
+ },
+ "heat_transfer": {
+  "x_star": 0.04389720344073549,
+  "Nu": 8.227613724267279,
+  "h": 73.50001593678769,
+  "m": 36.556311713894395,
+  "eta_top": 0.7411473304489273,
+  "eta_bot": 0.9787296772060866,
+  "eta": 0.7873438978739304,
+  "mdot": 0.019913537241291104,
+  "NTU": 1.0956905959799361,
+  "eps": 0.6656913450026571,
+  "R_sink_stack": 0.07491162333648337,
+  "R_sink": 0.03745581166824168
+ },
+ "network": {
+  "parts": {
+   "R_TIM_liquid_metal": 0.0009674922600619195,
+   "R_vapour_chamber": 0.030959752321981424,
+   "R_heat_pipes": 0.007460387957432595,
+   "R_fins_to_air": 0.03745581166824168
+  },
+  "R_total": 0.07684344420771762,
+  "T_die_pred_C": 69.18498041943764,
+  "dT_air_C": 14.337055547368863,
+  "A_source_m2": 0.001292
+ },
+ "checks": {
+  "Re_channel": 383.94091794534785,
+  "L_hydro_mm": 57.59113769180218,
+  "L_thermal_mm": 41.00489003656315,
+  "fin_height_mm": 36.0,
+  "tau_wall_Pa": 0.16041203430653783,
+  "u_tau": 0.37413312754435923,
+  "y_for_yplus1_mm": 0.044197574063660205,
+  "Richardson": 0.010236084107557584,
+  "Biot_fin": 8.352274538271328e-05
+ },
+ "mesh_budget": {
+  "coarse": {
+   "face_size_mm": 1.5,
+   "divisions": 6,
+   "channels_R": 218142.58537971944,
+   "channels_C": 113491.8985571335,
+   "fin_plates": 113638.7966653629,
+   "rest_estimate": 300000.0,
+   "total": 745273.2806022158
+  },
+  "medium": {
+   "face_size_mm": 1.0,
+   "divisions": 8,
+   "channels_R": 654427.7561391583,
+   "channels_C": 340475.69567140046,
+   "fin_plates": 255687.29249706652,
+   "rest_estimate": 400000.0,
+   "total": 1650590.7443076253
+  },
+  "fine": {
+   "face_size_mm": 0.7,
+   "divisions": 12,
+   "channels_R": 2003350.2738953824,
+   "channels_C": 1042272.5377695935,
+   "fin_plates": 521810.8010144215,
+   "rest_estimate": 800000.0,
+   "total": 4367433.612679398
+  },
+  "first_cell_mm_bias3_N10": 0.08040626065132982,
+  "refinement_ratios": [
+   1.3034907433489156,
+   1.3831277738366274
+  ],
+  "tet_cells_if_unswept_channels": 67484856.98288174
+ },
+ "assumptions": {
+  "heat": {
+   "power_W": 575,
+   "heat_source": "pedestal"
+  },
+  "ambient": {
+   "T_in_C": 25.0,
+   "p_atm_Pa": 101325
+  },
+  "air": {
+   "rho": 1.146,
+   "mu": 1.895e-05,
+   "k": 0.0268,
+   "cp": 1007.0,
+   "Pr": 0.712
+  },
+  "fan": {
+   "Q_max_m3s": 0.02,
+   "p_max_Pa": 45.0,
+   "curve": "quadratic"
+  },
+  "materials": {
+   "aluminium_fin_k": 220.0,
+   "copper_k": 390.0,
+   "heat_pipe_k_axial": 20000.0,
+   "heat_pipe_k_radial": 400.0,
+   "vc_k_inplane": 8000.0,
+   "vc_k_through": 200.0,
+   "liquid_metal_k": 40.0,
+   "liquid_metal_blt_um": 50.0
+  },
+  "losses": {
+   "K_entry": 0.18,
+   "K_exit": 0.06,
+   "K_heat_pipe_row": 0.42
+  }
+ },
+ "optimal_spacing": {
+  "Be": 32486141.94217909,
+  "S_opt_mm": 1.2874836736561681,
+  "actual_gap_mm": 1.5,
+  "ratio": 1.165063317455772
+ },
+ "sensitivity": {
+  "baseline": 69.18498041943764,
+  "factor": 0.5,
+  "rows": [
+   {
+    "label": "VC through-plane k",
+    "low": 86.98683800457695,
+    "high": 63.251027891057866,
+    "swing": 23.735810113519086
+   },
+   {
+    "label": "Fan free delivery",
+    "low": 78.46602260376613,
+    "high": 66.36807180459346,
+    "swing": 12.09795079917268
+   },
+   {
+    "label": "Heat-pipe axial k",
+    "low": 73.47470349496137,
+    "high": 67.75507272759639,
+    "swing": 5.71963076736499
+   },
+   {
+    "label": "Fan shut-off pressure",
+    "low": 70.62609798853202,
+    "high": 68.71996263388888,
+    "swing": 1.9061353546431405
+   },
+   {
+    "label": "Liquid-metal k",
+    "low": 69.74128846897324,
+    "high": 68.99954440292576,
+    "swing": 0.7417440660474739
+   },
+   {
+    "label": "Pipe-row loss K",
+    "low": 69.11603180001538,
+    "high": 69.25346150864965,
+    "swing": 0.13742970863427217
+   }
+  ]
+ },
+ "stage_cells": [
+  {
+   "stage": "S2 full model, tets",
+   "cells": 58306916.433209814
+  },
+  {
+   "stage": "S3 quarter, tets",
+   "cells": 14576729.108302454
+  },
+  {
+   "stage": "S4 quarter, swept (fine)",
+   "cells": 4367433.612679398
+  },
+  {
+   "stage": "S4 quarter, swept (medium)",
+   "cells": 1650590.7443076253
+  },
+  {
+   "stage": "S4 quarter, swept (coarse)",
+   "cells": 745273.2806022158
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+# Fluent case definition for the quarter model (Geometry V1).  Read by cfd/pyfluent/setup_and_run.py.
+# Numbers marked ASSUMED come from analysis/assumptions.yaml and are calibration targets, not facts.
+fluent:
+  version: "25.2"            # Ansys Fluent 2025 R2
+  precision: double          # thin solids + conjugate heat transfer -> double precision
+  processes: 4
+mesh_levels:                 # see docs/03_meshing_strategy.md
+  coarse: {file: mesh/quarter_coarse.msh.h5, fin_face_size_mm: 1.5, sweep_divisions: 6,  est_cells: 745000}
+  medium: {file: mesh/quarter_medium.msh.h5, fin_face_size_mm: 1.0, sweep_divisions: 8,  est_cells: 1650000}
+  fine:   {file: mesh/quarter_fine.msh.h5,   fin_face_size_mm: 0.7, sweep_divisions: 12, est_cells: 4370000}
+general:
+  solver: pressure-based
+  time: steady
+  gravity: false             # Richardson number ~0.010 (analysis/hand_calcs.json)
+models:
+  energy: true
+  viscous: {model: k-omega, variant: sst}   # turbulent fan jet + laminar channels (Re ~ 384); channel zones may be flagged laminar
+  radiation: false
+materials:
+  air: {density: incompressible-ideal-gas, cp: 1006.43, k: 0.0242, mu: 1.7894e-5}
+  aluminium_fin: {rho: 2700, cp: 900, k: 220}
+  copper: {rho: 8933, cp: 385, k: 390}
+  heat_pipe_effective: {rho: 8933, cp: 385, k_orthotropic: [20000, 400, 400]}      # x = pipe axis; ASSUMED
+  vapour_chamber_effective: {rho: 8933, cp: 385, k_orthotropic: [8000, 8000, 200]}  # ASSUMED
+cell_zones:                  # zone-name patterns as they arrive from the mesher
+  fluid: ["air_chan*", "fluid_outerair*", "fanzone*"]
+  solid:
+    "fin_*": aluminium_fin
+    "fins_*": aluminium_fin
+    "heatpipe*": heat_pipe_effective
+    "vaporchamber*": vapour_chamber_effective
+boundary_conditions:
+  inlet:   {type: pressure-inlet,  gauge_total_pressure_Pa: 0, T_C: 25, turb_intensity: 0.05, viscosity_ratio: 10}
+  outlet:  {type: pressure-outlet, gauge_pressure_Pa: 0, backflow_T_C: 25}
+  open_x:  {type: pressure-outlet, gauge_pressure_Pa: 0, backflow_T_C: 25}
+  open_y:  {type: pressure-outlet, gauge_pressure_Pa: 0, backflow_T_C: 25}
+  sym_x0:  {type: symmetry}
+  sym_y0:  {type: symmetry}
+  heat_source: {type: wall, heat_flux_W_m2: 445046}   # 575 W over the full 34 x 38 mm pad -> 143.75 W on the quarter pad
+  fan:
+    type: fan                  # interior face at the bottom of the fan zone (z = 19 mm)
+    direction: -z              # pushes air down through the right stack
+    pressure_jump_polynomial: [45.0, 0.0, -4.553]   # dp(v) = 45 - 4.553 v^2  [Pa, v in m/s]; ASSUMED curve
+    velocity_limits_m_s: [0.0, 3.144]               # v = Q / A_fan, A_fan = pi * 0.045^2 (full disc)
+    swirl: false               # required by the y = 0 symmetry plane through the fan axis
+  interfaces: coupled          # shared topology -> wall / wall-shadow pairs, thermal coupling
+methods:
+  scheme: coupled
+  pseudo_transient: true
+  gradient: least-squares-cell-based
+  pressure: second-order
+  momentum: second-order-upwind
+  k_omega: first-order-upwind  # switch to second order after ~200 iterations
+  energy: second-order-upwind
+run:
+  initialization: hybrid
+  iterations: 1500
+  convergence: {continuity: 1.0e-4, energy: 1.0e-7, monitors_flat_iterations: 200, energy_imbalance_pct: 0.5}
+report_definitions:
+  t_die_max:      {type: surface-facet-max, field: temperature, surfaces: [heat_source]}
+  t_die_avg:      {type: surface-areaavg,   field: temperature, surfaces: [heat_source]}
+  fan_mass_flow:  {type: surface-massflowrate, surfaces: [fan]}
+  fan_dp:         {type: expression, definition: "AreaAve(StaticPressure, ['fan_shadow']) - AreaAve(StaticPressure, ['fan'])"}
+  heat_out:       {type: surface-heattransferrate, surfaces: [outlet, open_x, open_y, inlet]}
+  t_outlet_mw:    {type: surface-massavg, field: temperature, surfaces: [outlet]}
+  ymax_plus:      {type: surface-facet-max, field: y-plus, surfaces: [all-walls]}

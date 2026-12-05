@@ -1,0 +1,61 @@
+# Single source of truth for the cooler geometry and the CFD domain.
+# All lengths in mm. Origin: centre of the cooler footprint, z = 0 at mid-height of the outer fin stacks.
+# x = along the card (pipe axis), y = across the card, z = through the card (fan axis).
+units: mm
+
+fin_stacks:
+  outer:            # left and right stacks (the two fans blow through these)
+    length_x: 92.5
+    width_y: 120.0
+    height_z: 36.0
+    centre_x: 100.0 # +/- 100
+    centre_z: 0.0
+  centre:           # sits on the vapour chamber
+    length_x: 100.5
+    width_y: 120.0
+    height_z: 30.0
+    centre_z: 3.0
+
+fins:
+  pitch: 2.0          # fin-to-fin pitch along x
+  slot_width: 1.5     # air gap  -> fin thickness = pitch - slot_width = 0.5
+  slot_length_y: 119.0
+  anchor_x: 1.0       # slot centres sit on odd integers (x = +/-1, +/-3, ...) -> fin centred on x = 0
+  field_inset_x: 0.4  # slots must stay this far inside each stack end face
+
+vapour_chamber:
+  length_x: 100.0
+  width_y: 116.0
+  thickness: 6.0
+  centre_z: -15.0
+pedestal:             # die contact pad under the vapour chamber
+  length_x: 34.0
+  width_y: 38.0
+  thickness: 2.0
+  centre_z: -19.0
+
+heat_pipes:
+  count: 5
+  diameter: 8.0
+  pitch_y: 22.0
+  z: -11.0
+  length: 296.0
+
+fan_scoop:            # spherical dish in the top of each outer stack (fan-hub clearance)
+  sphere_radius: 255.125
+  centre_z: 269.125   # -> 4.0 mm deep, 90 mm opening at z = 18
+
+mount_holes:          # present in the original CAD, removed (defeatured) for CFD
+  diameter: 3.2
+  spacing: 64.0
+
+cfd:
+  domain_margin_xy: 50.0   # dom_xy
+  domain_margin_z: 100.0   # dom_z
+  fan_zone_diameter: 90.0  # fan_d
+  fan_zone_thickness: 10.0 # fan_t
+  fan_zone_gap: 1.0        # fan_gap
+  quarter_model: true      # symmetry planes x = 0 and y = 0
+  split:
+    box_A_top_z: 14.0      # v1 decomposition (see docs/02 for the v2 scoop-capped improvement)
+    rim_y: 59.5
