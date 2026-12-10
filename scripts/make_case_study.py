@@ -26,7 +26,7 @@ doc = SimpleDocTemplate(str(ROOT / "docs" / "case_study.pdf"), pagesize=letter, 
 st = []
 st.append(Paragraph("RTX 5090 FE cooler: teardown to CFD-ready model", T))
 st.append(Paragraph("Angad &middot; M.Eng. Mechanical &amp; Industrial Engineering, University of Toronto &middot; "
-                    "github.com/YOUR-GITHUB-USERNAME/rtx5090-fe-cooler-cfd", S))
+                    "github.com/Angad-The-Thermal-Guy/rtx5090-fe-cooler-cfd", S))
 st.append(Spacer(1, 8))
 ex = crop(ROOT / "renders/closeups/exploded_slice.png", (330, 140, 1320, 930), "/tmp/ex_crop.png")
 rows = [["Heat load", "575 W at the die"], ["Predicted die temperature", "69.2 C (25 C inlet)"],

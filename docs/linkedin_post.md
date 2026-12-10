@@ -13,6 +13,6 @@ I used an AI agent to execute the CAD operations under my direction, and documen
 
 Fluent runs are next, and the results template is already waiting.
 
-Repo: https://github.com/YOUR-GITHUB-USERNAME/rtx5090-fe-cooler-cfd
+Repo: https://github.com/Angad-The-Thermal-Guy/rtx5090-fe-cooler-cfd
 
 #CFD #Ansys #Fluent #ThermalEngineering #SimulationEngineering #MechanicalEngineering

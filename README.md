@@ -232,7 +232,7 @@ The full account, with the verification gates I used, is in **[docs/06_ai_workfl
 
 **For a quick read:** a one-page summary is in [docs/case_study.pdf](docs/case_study.pdf), and [docs/interview_QA.md](docs/interview_QA.md) answers the 15 questions I would expect in an interview.
 
-**In 3D:** click any STL in [`cad/stl/`](cad/stl) and GitHub opens a rotatable viewer. There is also an interactive viewer with part labels (GitHub Pages): `https://YOUR-GITHUB-USERNAME.github.io/rtx5090-fe-cooler-cfd/site/`
+**In 3D:** click any STL in [`cad/stl/`](cad/stl) and GitHub opens a rotatable viewer. There is also an interactive viewer with part labels (GitHub Pages): `https://angad-the-thermal-guy.github.io/rtx5090-fe-cooler-cfd/site/`
 
 **Reproduce everything:**
 
